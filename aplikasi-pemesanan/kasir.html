@@ -1,0 +1,304 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Dashboard kasir Rasa Nusantara">
+    <title>Dashboard Kasir | Rasa Nusantara</title>
+
+    <link rel="stylesheet" href="css/kasir.css">
+</head>
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-brand">
+            <span class="brand-icon">R</span>
+            <div>
+                <h2>Rasa Nusantara</h2>
+                <small>Restaurant & Coffee</small>
+            </div>
+        </div>
+
+        <div class="sidebar-label">MENU UTAMA</div>
+
+        <nav class="sidebar-nav">
+
+            <a href="#dashboard" class="sidebar-link active" data-page="dashboard">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="#pesanan" class="sidebar-link" data-page="pesanan">
+                <span>▤</span> Pesanan Masuk
+                <span class="nav-count" id="sidebarOrderCount">0</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-label">LAINNYA</div>
+
+            <a href="pelanggan.html" class="sidebar-link">
+                <span>↗</span> Halaman Pelanggan
+            </a>
+
+            <a href="admin.html" class="sidebar-link">
+                <span>⚙</span> Halaman Admin
+            </a>
+
+            <a href="index.html" class="sidebar-link">
+                <span>⌂</span> Halaman Utama
+            </a>
+
+        </div>
+
+        <div class="sidebar-profile">
+            <div class="profile-avatar">K</div>
+            <div>
+                <strong>Administrator Kasir</strong>
+                <small>Kasir Restoran</small>
+            </div>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content" id="mainContent">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button class="sidebar-toggle" id="sidebarToggle"
+                        aria-label="Buka navigasi">
+                    ☰
+                </button>
+
+                <div>
+                    <h2 id="pageTitle">Dashboard</h2>
+                    <p id="currentDate">Memuat tanggal...</p>
+                </div>
+
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="live-indicator">
+                    <span></span>
+                    Sistem Aktif
+                </div>
+
+                <button class="refresh-button" id="refreshButton"
+                        title="Muat ulang pesanan">
+                    ↻
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- DASHBOARD PAGE -->
+        <section class="page-section" id="dashboardPage">
+
+            <div class="welcome-section">
+                <div>
+                    <span class="section-label">OVERVIEW RESTORAN</span>
+                    <h1>Selamat Datang, Kasir!</h1>
+                    <p>Berikut ringkasan aktivitas pemesanan restoran hari ini.</p>
+                </div>
+
+                <a href="#pesanan" class="primary-button">
+                    Lihat Pesanan →
+                </a>
+            </div>
+
+
+            <!-- STATISTICS -->
+            <div class="statistics-grid">
+
+                <div class="stat-card">
+                    <div class="stat-icon orange">▤</div>
+                    <div>
+                        <p>Total Pesanan</p>
+                        <h2 id="totalOrders">0</h2>
+                        <small>Seluruh pesanan</small>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon yellow">◷</div>
+                    <div>
+                        <p>Menunggu</p>
+                        <h2 id="pendingOrders">0</h2>
+                        <small>Menunggu konfirmasi</small>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon purple">♨</div>
+                    <div>
+                        <p>Diproses</p>
+                        <h2 id="processingOrders">0</h2>
+                        <small>Pesanan sedang diproses</small>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon green">✓</div>
+                    <div>
+                        <p>Selesai</p>
+                        <h2 id="completedOrders">0</h2>
+                        <small>Pesanan selesai</small>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- RECENT ORDERS -->
+            <div class="content-card">
+
+                <div class="card-heading">
+                    <div>
+                        <h2>Pesanan Terbaru</h2>
+                        <p>Daftar pesanan yang masuk ke sistem.</p>
+                    </div>
+
+                    <a href="#pesanan" class="text-link">
+                        Lihat Semua →
+                    </a>
+                </div>
+
+                <div class="table-wrapper">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nomor Pesanan</th>
+                                <th>Pelanggan</th>
+                                <th>Meja</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="recentOrdersTable">
+                            <tr>
+                                <td colspan="6" class="empty-table">
+                                    Belum ada pesanan.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ORDERS PAGE -->
+        <section class="page-section hidden" id="ordersPage">
+
+            <div class="welcome-section">
+                <div>
+                    <span class="section-label">ORDER MANAGEMENT</span>
+                    <h1>Pesanan Masuk</h1>
+                    <p>Kelola dan perbarui status pesanan pelanggan.</p>
+                </div>
+            </div>
+
+
+            <!-- ORDER TOOLBAR -->
+            <div class="order-toolbar">
+
+                <div class="order-search">
+                    <span>⌕</span>
+                    <input
+                        type="text"
+                        id="orderSearch"
+                        placeholder="Cari nomor pesanan atau pelanggan..."
+                    >
+                </div>
+
+                <select id="statusFilter">
+                    <option value="Semua">Semua Status</option>
+                    <option value="Menunggu konfirmasi">Menunggu Konfirmasi</option>
+                    <option value="Diterima">Diterima</option>
+                    <option value="Sedang diproses">Sedang Diproses</option>
+                    <option value="Selesai">Selesai</option>
+                </select>
+
+            </div>
+
+
+            <!-- ORDER CARDS -->
+            <div class="orders-grid" id="ordersGrid">
+
+                <div class="empty-orders">
+                    <div>📋</div>
+                    <h3>Belum Ada Pesanan</h3>
+                    <p>Pesanan pelanggan akan muncul di sini.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="dashboard-footer">
+            <p>© <span id="currentYear"></span> Rasa Nusantara.</p>
+            <p>Cashier Management System</p>
+        </footer>
+
+    </main>
+
+
+    <!-- SIDEBAR OVERLAY MOBILE -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+
+    <!-- ORDER DETAIL MODAL -->
+    <div class="detail-overlay" id="detailModal">
+
+        <div class="detail-modal">
+
+            <div class="modal-heading">
+
+                <div>
+                    <span class="section-label">ORDER DETAIL</span>
+                    <h2>Detail Pesanan</h2>
+                </div>
+
+                <button class="modal-close" id="closeDetail">
+                    ×
+                </button>
+
+            </div>
+
+            <div id="detailContent">
+                <!-- Detail pesanan dari JavaScript -->
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- TOAST -->
+    <div class="toast" id="toast"></div>
+
+
+    <script src="js/kasir.js"></script>
+
+</body>
+</html>

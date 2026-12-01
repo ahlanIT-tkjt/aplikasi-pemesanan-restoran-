@@ -1,0 +1,309 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Pesan makanan dan minuman Rasa Nusantara.">
+    <title>Pesan Menu | Rasa Nusantara</title>
+
+    <link rel="stylesheet" href="css/pelanggan.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header class="customer-navbar">
+        <div class="customer-container navbar-content">
+
+            <a href="index.html" class="brand">
+                <span class="brand-icon">R</span>
+                <div>
+                    <h2>Rasa Nusantara</h2>
+                    <small>Restaurant & Coffee</small>
+                </div>
+            </a>
+
+            <div class="table-info">
+                <span>Nomor Meja</span>
+                <strong id="tableNumber">Meja -</strong>
+            </div>
+
+            <a href="index.html" class="back-home">
+                ← Beranda
+            </a>
+
+        </div>
+    </header>
+
+
+    <!-- HEADER MENU -->
+    <section class="customer-hero">
+        <div class="customer-container">
+
+            <span class="customer-label">OUR MENU</span>
+
+            <h1>Temukan Menu <span>Favoritmu!</span></h1>
+
+            <p>
+                Pilih makanan dan minuman favorit Anda.
+                Kami siap menyajikan yang terbaik.
+            </p>
+
+            <div class="search-box">
+                <span>⌕</span>
+                <input
+                    type="text"
+                    id="searchMenu"
+                    placeholder="Cari makanan atau minuman..."
+                >
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- DAFTAR MENU -->
+    <main class="customer-container menu-main">
+
+        <div class="menu-toolbar">
+
+            <div>
+                <span class="section-label">DAFTAR MENU</span>
+                <h2>Menu Kami</h2>
+            </div>
+
+            <div class="category-filter">
+
+                <button class="filter-btn active"
+                        data-category="Semua">
+                    Semua
+                </button>
+
+                <button class="filter-btn"
+                        data-category="Makanan">
+                    Makanan
+                </button>
+
+                <button class="filter-btn"
+                        data-category="Minuman">
+                    Minuman
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- MENU AKAN DITAMPILKAN JAVASCRIPT -->
+        <div class="customer-menu-grid" id="menuGrid">
+
+            <div class="loading-menu">
+                Memuat menu...
+            </div>
+
+        </div>
+
+
+        <!-- INFORMASI -->
+        <section class="order-information">
+
+            <div class="information-icon">🍽️</div>
+
+            <div>
+                <h3>Pesan dengan Mudah</h3>
+                <p>
+                    Pilih menu yang Anda inginkan, masukkan ke keranjang,
+                    lalu checkout. Pesanan akan langsung masuk ke sistem kasir.
+                </p>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FLOATING CART BUTTON -->
+    <button class="floating-cart" id="openCart">
+
+        <span class="cart-icon">🛒</span>
+
+        <span class="cart-label">
+            Keranjang
+            <strong id="cartCount">0</strong>
+        </span>
+
+        <span class="cart-total" id="floatingTotal">
+            Rp0
+        </span>
+
+    </button>
+
+
+    <!-- CART OVERLAY -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+
+
+    <!-- CART SIDEBAR -->
+    <aside class="cart-sidebar" id="cartSidebar">
+
+        <div class="cart-header">
+
+            <div>
+                <span class="section-label">PESANAN ANDA</span>
+                <h2>Keranjang</h2>
+            </div>
+
+            <button class="close-cart" id="closeCart">
+                ×
+            </button>
+
+        </div>
+
+
+        <div class="cart-items" id="cartItems">
+
+            <div class="empty-cart">
+                <span>🛒</span>
+                <h3>Keranjang masih kosong</h3>
+                <p>Silakan pilih menu terlebih dahulu.</p>
+            </div>
+
+        </div>
+
+
+        <div class="cart-footer">
+
+            <div class="cart-summary">
+                <span>Total Pesanan</span>
+                <strong id="cartSubtotal">Rp0</strong>
+            </div>
+
+            <button class="checkout-btn" id="checkoutButton" disabled>
+                Checkout Pesanan →
+            </button>
+
+            <p class="cart-note">
+                Pastikan pesanan Anda sudah benar.
+            </p>
+
+        </div>
+
+    </aside>
+
+
+    <!-- CHECKOUT MODAL -->
+    <div class="modal-overlay" id="checkoutModal">
+
+        <div class="checkout-modal">
+
+            <div class="modal-header">
+
+                <div>
+                    <span class="section-label">FINAL STEP</span>
+                    <h2>Konfirmasi Pesanan</h2>
+                </div>
+
+                <button class="close-modal" id="closeCheckout">
+                    ×
+                </button>
+
+            </div>
+
+
+            <form id="checkoutForm">
+
+                <div class="form-group">
+
+                    <label for="customerName">
+                        Nama Pelanggan
+                    </label>
+
+                    <input
+                        type="text"
+                        id="customerName"
+                        placeholder="Masukkan nama Anda"
+                        maxlength="60"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="customerTable">
+                        Nomor Meja
+                    </label>
+
+                    <input
+                        type="text"
+                        id="customerTable"
+                        placeholder="Contoh: 01"
+                        maxlength="20"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="customerNote">
+                        Catatan Pesanan (Opsional)
+                    </label>
+
+                    <textarea
+                        id="customerNote"
+                        placeholder="Contoh: Tidak pedas, sambal dipisah..."
+                        rows="3"
+                        maxlength="300"
+                    ></textarea>
+
+                </div>
+
+
+                <div class="checkout-detail">
+
+                    <div>
+                        <span>Total Pembayaran</span>
+                        <strong id="checkoutTotal">Rp0</strong>
+                    </div>
+
+                    <p>
+                        Metode pembayaran dan konfirmasi selanjutnya
+                        dilakukan melalui kasir.
+                    </p>
+
+                </div>
+
+
+                <button type="submit" class="confirm-order-btn">
+                    Kirim Pesanan →
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- TOAST NOTIFICATION -->
+    <div class="toast" id="toast"></div>
+
+
+    <!-- FOOTER -->
+    <footer class="customer-footer">
+        <div class="customer-container">
+            <p>
+                © <span id="currentYear"></span>
+                Rasa Nusantara. All Rights Reserved.
+            </p>
+        </div>
+    </footer>
+
+
+    <script src="js/pelanggan.js"></script>
+
+</body>
+</html>
