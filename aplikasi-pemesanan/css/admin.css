@@ -1,0 +1,636 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: #f7f7f8;
+    color: #242424;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* LOGIN */
+
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: linear-gradient(135deg, #fff7ed, #f7f7f8);
+}
+
+.login-card {
+    width: 100%;
+    max-width: 420px;
+    background: white;
+    padding: 40px 32px;
+    border-radius: 20px;
+    box-shadow: 0 15px 50px rgba(0,0,0,.08);
+    text-align: center;
+}
+
+.login-icon {
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+.login-card h1 {
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.login-card > p {
+    color: #888;
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+.form-group {
+    text-align: left;
+    margin-bottom: 18px;
+}
+
+.form-group label,
+.modal-card label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.form-group input,
+.modal-card input,
+.modal-card select {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    outline: none;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.form-group input:focus,
+.modal-card input:focus,
+.modal-card select:focus {
+    border-color: #e87932;
+}
+
+.login-button,
+.save-button {
+    width: 100%;
+    padding: 14px;
+    background: #e87932;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.login-button:hover,
+.save-button:hover {
+    background: #cf6424;
+}
+
+.login-error {
+    color: #dc2626;
+    font-size: 13px;
+    margin-bottom: 12px;
+    min-height: 18px;
+}
+
+.back-link {
+    display: inline-block;
+    margin-top: 25px;
+    color: #777;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+/* DASHBOARD */
+
+.admin-dashboard {
+    min-height: 100vh;
+    display: flex;
+}
+
+.admin-sidebar {
+    width: 250px;
+    background: #222;
+    color: white;
+    padding: 25px 18px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.admin-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 5px 8px 35px;
+}
+
+.admin-brand span {
+    font-size: 32px;
+}
+
+.admin-brand h2 {
+    font-size: 19px;
+}
+
+.admin-brand small {
+    color: #aaa;
+}
+
+.admin-sidebar nav {
+    display: grid;
+    gap: 10px;
+}
+
+.admin-sidebar nav a {
+    color: #ccc;
+    text-decoration: none;
+    padding: 13px;
+    border-radius: 9px;
+    font-size: 14px;
+}
+
+.admin-sidebar nav a:hover,
+.admin-sidebar nav a.active {
+    background: #e87932;
+    color: white;
+}
+
+.logout-button {
+    margin-top: auto;
+    padding: 13px;
+    background: #3a3a3a;
+    border: none;
+    color: white;
+    border-radius: 9px;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.logout-button:hover {
+    background: #dc4545;
+}
+
+.admin-main {
+    flex: 1;
+    padding: 35px;
+    min-width: 0;
+}
+
+.admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.admin-header h1 {
+    font-size: 25px;
+}
+
+.admin-header p,
+.section-heading p {
+    color: #888;
+    font-size: 14px;
+    margin-top: 6px;
+}
+
+.admin-badge {
+    background: #fff0e5;
+    color: #d56b2b;
+    padding: 9px 15px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.welcome-card {
+    padding: 28px;
+    background: #e87932;
+    color: white;
+    border-radius: 16px;
+    margin-bottom: 35px;
+}
+
+.welcome-card h2 {
+    margin-bottom: 10px;
+}
+
+.welcome-card p {
+    font-size: 14px;
+    opacity: .9;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.add-button {
+    background: #e87932;
+    color: white;
+    border: none;
+    padding: 12px 17px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-weight: 600;
+    font-family: inherit;
+}
+
+.admin-menu-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 18px;
+}
+
+.admin-menu-card {
+    background: white;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,.04);
+}
+
+.admin-menu-card img {
+    width: 100%;
+    height: 145px;
+    object-fit: cover;
+    background: #eee;
+}
+
+.admin-menu-info {
+    padding: 15px;
+}
+
+.admin-menu-info h3 {
+    font-size: 16px;
+    margin-bottom: 6px;
+}
+
+.admin-menu-info p {
+    color: #e87932;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.menu-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.menu-actions button {
+    flex: 1;
+    padding: 9px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.edit-button {
+    background: #fff0e5;
+    color: #c66b32;
+}
+
+.delete-button {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+/* MODAL */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    background: rgba(0,0,0,.55);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal-card {
+    position: relative;
+    width: 100%;
+    max-width: 430px;
+    background: white;
+    padding: 30px;
+    border-radius: 16px;
+}
+
+.modal-card h2 {
+    margin-bottom: 22px;
+}
+
+.modal-card label {
+    margin-top: 15px;
+}
+
+.modal-card .save-button {
+    margin-top: 22px;
+}
+
+.modal-close {
+    position: absolute;
+    right: 18px;
+    top: 12px;
+    font-size: 25px;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+/* TOAST */
+
+.admin-toast {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: #222;
+    color: white;
+    padding: 13px 20px;
+    border-radius: 9px;
+    opacity: 0;
+    pointer-events: none;
+    transition: .3s;
+    z-index: 20;
+}
+
+.admin-toast.show {
+    opacity: 1;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+    .admin-sidebar {
+        width: 75px;
+        padding: 20px 8px;
+    }
+
+    .admin-brand {
+        justify-content: center;
+        padding: 5px 0 30px;
+    }
+
+    .admin-brand div,
+    .admin-sidebar nav a {
+        font-size: 0;
+    }
+
+    .admin-sidebar nav a::first-letter {
+        font-size: 18px;
+    }
+
+    .admin-sidebar nav a {
+        text-align: center;
+        padding: 15px 5px;
+    }
+
+    .logout-button {
+        font-size: 10px;
+        padding: 10px 3px;
+    }
+
+    .admin-main {
+        padding: 22px 15px;
+    }
+
+    .admin-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .admin-menu-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* PENGATURAN RESTORAN */
+
+.restaurant-settings {
+    margin-top: 45px;
+    padding-bottom: 40px;
+}
+
+.settings-form {
+    background: #fff;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,.04);
+    max-width: 750px;
+}
+
+.settings-group {
+    margin-bottom: 20px;
+}
+
+.settings-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 9px;
+}
+
+.settings-group input,
+.settings-group textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+}
+
+.settings-group input:focus,
+.settings-group textarea:focus {
+    border-color: #e87932;
+}
+
+.settings-group textarea {
+    resize: vertical;
+}
+
+.settings-group small {
+    display: block;
+    margin-top: 7px;
+    color: #888;
+    font-size: 12px;
+}
+
+.settings-form .save-button {
+    max-width: 220px;
+}
+
+@media (max-width: 600px) {
+    .settings-form {
+        padding: 18px;
+    }
+
+    .settings-form .save-button {
+        max-width: 100%;
+    }
+}
+
+/* =================================
+   QR CODE MANAGEMENT
+================================= */
+
+.qr-management {
+    margin-top: 45px;
+    padding-bottom: 40px;
+}
+
+.qr-settings-card {
+    background: #fff;
+    padding: 25px;
+    border-radius: 15px;
+    max-width: 750px;
+    box-shadow: 0 4px 15px rgba(0,0,0,.04);
+}
+
+.qr-settings-card .settings-group {
+    margin-bottom: 20px;
+}
+
+.qr-settings-card input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 9px;
+    outline: none;
+    font-family: inherit;
+}
+
+.qr-settings-card input:focus {
+    border-color: #e87932;
+}
+
+.qr-settings-card small {
+    display: block;
+    color: #888;
+    margin-top: 7px;
+    font-size: 12px;
+}
+
+.qr-result-heading {
+    margin: 30px 0 18px;
+}
+
+.qr-result-heading h3 {
+    font-size: 19px;
+}
+
+.qr-result-heading p {
+    color: #888;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.qr-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fill,
+        minmax(190px, 1fr)
+    );
+    gap: 18px;
+}
+
+.qr-card {
+    background: white;
+    border: 1px solid #eee;
+    border-radius: 14px;
+    padding: 20px 15px;
+    text-align: center;
+}
+
+.qr-card h3 {
+    font-size: 17px;
+    margin-bottom: 15px;
+}
+
+.qr-image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+    background: white;
+    margin-bottom: 15px;
+}
+
+.qr-image img,
+.qr-image canvas {
+    max-width: 100%;
+    height: auto;
+}
+
+.qr-card p {
+    font-size: 11px;
+    color: #888;
+    word-break: break-all;
+    margin-bottom: 15px;
+}
+
+.qr-download {
+    width: 100%;
+    padding: 11px;
+    border: none;
+    border-radius: 8px;
+    background: #e87932;
+    color: white;
+    font-family: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.qr-download:hover {
+    background: #cf6424;
+}
+
+.qr-empty {
+    background: #fff;
+    border-radius: 12px;
+    padding: 25px;
+    color: #888;
+    text-align: center;
+}
+
+@media (max-width: 600px) {
+    .qr-settings-card {
+        padding: 18px;
+    }
+
+    .qr-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .qr-card {
+        padding: 12px 8px;
+    }
+}
